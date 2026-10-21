@@ -1,5 +1,5 @@
 # PILOT EXPERIMENT 
-**FIRST PILOT RESULT**
+**PILOT RESULT RUN 1**
 ## Goal
 Checking if the simulation actually works before adding evolution.
 ## Quick checks
@@ -74,7 +74,7 @@ other:
 
 > runtime only for this test
 
-## Problem
+## Problem (FIXED)
 
 LLM is "bad" at merging the states
 - moves words to wrong positions
@@ -110,6 +110,7 @@ most obvious issue rn:
 
 replacing LLM update with deterministic Python merge
 Expected: `12.5% -> 37.5% -> 62.5% -> 87.5%`
+ --> WORKS CORRECTLY
 
 ### 2. Label positions explicitly
 
@@ -123,3 +124,7 @@ Instead of: `[null, "river", null, ...]`, trying something like:
 }
 ```
 >maybe easier for LLM to keep positions fixed?
+--> DIDNT WORK, HOWEVER REMOVING THE DISCTINCTION BETWEEN “my record” AND “received records” WORKED
+
+
+**PILOT RESULT RUN 2**

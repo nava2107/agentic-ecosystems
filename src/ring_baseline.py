@@ -5,26 +5,28 @@ from ollama import Client
 
 client = Client(host="http://localhost:11434", timeout=180.0)
 
-MODEL = "qwen2.5:3b"
+MODEL = "qwen2.5:7b"
 N_AGENTS = 8
 N_ROUNDS = 3
 
-# only the initialization and scoring uses the complete answer
-# individual agents never get the whole list,
-answer = [
+POSITIONS = [f"position_{i}" for i in range(1, 9)]
+
+# Used only to assign initial information and score the results.
+answer = dict(zip(POSITIONS, [
     "maple", "river", "cobalt", "lantern",
     "meadow", "silver", "pebble", "sunrise",
-]
+]))
 
-# initially, each agent knows one word
+# Each agent initially knows one word at its correct position.
 states = {}
 
 for agent in range(N_AGENTS):
-    slots = [None] * N_AGENTS
-    slots[agent] = answer[agent]
-    states[agent] = slots
+    record = {position: None for position in POSITIONS}
+    own_position = POSITIONS[agent]
+    record[own_position] = answer[own_position]
+    states[agent] = record
 
-# ring: each agent has a left and a right neighbour
+# Each agent communicates with its two neighbours in the ring.
 neighbors = {
     agent: [
         (agent - 1) % N_AGENTS,
@@ -33,93 +35,97 @@ neighbors = {
     for agent in range(N_AGENTS)
 }
 
-# requiring an answer with eight slots
 output_schema = {
     "type": "object",
     "properties": {
-        "slots": {
-            "type": "array",
-            "items": {"type": ["string", "null"]},
-            "minItems": N_AGENTS,
-            "maxItems": N_AGENTS,
-        }
+        position: {"type": ["string", "null"]}
+        for position in POSITIONS
     },
-    "required": ["slots"],
+    "required": POSITIONS,
     "additionalProperties": False,
 }
 
 
 def update_agent(current_state, received_states):
-    """The agent sees its own state and its neighbours' messages only."""
-    local_information = {
-        "your_current_slots": current_state,
-        "received_messages": received_states,
-    }
-
     response = client.chat(
         model=MODEL,
         messages=[
             {
                 "role": "system",
                 "content": (
-                    "Reconstruct an eight-word message from partial records. "
-                    "Each array position represents the same word position, null meaning unknown. "
-                    "Keep words you already know. Fill unknown positions using words supplied at those positions in received messages. "
-                    "If received words conflict, leave that position unknown. Never guess missing words. "
-                    "Return a JSON object with one key, slots, containing exactly eight strings or null values."
+                    "Combine the records in records_to_combine. "
+                    "For each position, keep the word found at that "
+                    "position in any record. "
+                    "Null means missing information, so it must not "
+                    "replace a word. "
+                    "If all records have null at a position, return null. "
+                    "If different words conflict at a position, return null. "
+                    "Return only the combined JSON record."
                 ),
             },
             {
                 "role": "user",
-                "content": json.dumps(local_information),
+                "content": json.dumps({
+                    "records_to_combine": [
+                        *received_states,
+                        current_state,
+                    ]
+                }),
             },
         ],
         format=output_schema,
         options={
             "temperature": 0,
-            "num_predict": 128,
+            "num_predict": 256,
             "num_ctx": 2048,
         },
     )
 
     try:
-        updated = json.loads(response.message.content)["slots"]
+        updated = json.loads(response.message.content)
 
-        if not isinstance(updated, list) or len(updated) != N_AGENTS:
-            raise ValueError("Expected eight slots.")
+        if not isinstance(updated, dict):
+            raise ValueError("Expected a dictionary.")
+
+        if set(updated) != set(POSITIONS):
+            raise ValueError("Expected exactly eight position labels.")
 
         if any(
             value is not None and not isinstance(value, str)
-            for value in updated
+            for value in updated.values()
         ):
-            raise ValueError("Slots must contain strings or null.")
+            raise ValueError("Values must be strings or null.")
 
         return updated, False
 
-    except (json.JSONDecodeError, KeyError, TypeError, ValueError):
-        # preserving the previous state if the response has invalid structure
-        # we dont correct factual errors using the answer
+    except (json.JSONDecodeError, TypeError, ValueError):
+        # Keep the previous state if the response structure is invalid.
+        # Do not fix incorrect words using the answer.
         return current_state.copy(), True
 
 
 def show_results(round_number):
     print(f"\nROUND {round_number}")
+
     total_correct = 0
     complete_agents = 0
 
-    for agent, slots in states.items():
+    for agent, record in states.items():
         correct = sum(
-            observed == expected
-            for observed, expected in zip(slots, answer)
+            record[position] == answer[position]
+            for position in POSITIONS
         )
 
         total_correct += correct
         complete_agents += correct == N_AGENTS
 
         display = " | ".join(
-            word if word is not None else "?"
-            for word in slots
+            record[position]
+            if record[position] is not None
+            else "?"
+            for position in POSITIONS
         )
+
         print(f"Agent {agent}: {display}  ({correct}/8 correct)")
 
     accuracy = total_correct / (N_AGENTS * N_AGENTS)
@@ -129,15 +135,16 @@ def show_results(round_number):
 
 
 started = perf_counter()
+print(f"Model: {MODEL}", flush=True)
 invalid_responses = 0
 
 show_results(0)
 
 for round_number in range(1, N_ROUNDS + 1):
-    # snapshot: no agent can read another agent's new state this round
+    # Everyone reads states from the start of the round.
     previous_states = {
-        agent: slots.copy()
-        for agent, slots in states.items()
+        agent: record.copy()
+        for agent, record in states.items()
     }
     next_states = {}
 
