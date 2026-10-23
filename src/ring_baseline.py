@@ -1,6 +1,9 @@
 import json
 from time import perf_counter
 
+import argparse
+import random
+
 from ollama import Client
 
 client = Client(host="http://localhost:11434", timeout=180.0)
@@ -11,20 +14,61 @@ N_ROUNDS = 3
 
 POSITIONS = [f"position_{i}" for i in range(1, 9)]
 
-# Used only to assign initial information and score the results.
-answer = dict(zip(POSITIONS, [
+# OLD SETUP: fixed words and starting assignments
+# answer = dict(zip(POSITIONS, [
+#     "maple", "river", "cobalt", "lantern",
+#     "meadow", "silver", "pebble", "sunrise",
+# ]))
+
+# # Each agent initially knows one word at its correct position.
+# states = {}
+
+# for agent in range(N_AGENTS):
+#     record = {position: None for position in POSITIONS}
+#     own_position = POSITIONS[agent]
+#     record[own_position] = answer[own_position]
+#     states[agent] = record
+
+
+# CURRENT SETUP: random words and assignments, repeatable using a seed
+# tested with these three:
+# python -u src/ring_baseline.py --seed 1 2>&1 | tee results/ring_7b_seed1_01.txt
+# python -u src/ring_baseline.py --seed 2 2>&1 | tee results/ring_7b_seed2_01.txt
+# python -u src/ring_baseline.py --seed 3 2>&1 | tee results/ring_7b_seed3_01.txt
+parser = argparse.ArgumentParser()
+parser.add_argument("--seed", type=int, default=1)
+args = parser.parse_args()
+
+rng = random.Random(args.seed)
+
+word_pool = [
     "maple", "river", "cobalt", "lantern",
     "meadow", "silver", "pebble", "sunrise",
-]))
+    "apple", "bridge", "candle", "desert",
+    "eagle", "forest", "garden", "harbor",
+    "island", "jacket", "kitten", "lemon",
+    "marble", "needle", "ocean", "pencil",
+    "rabbit", "saddle", "temple", "valley",
+    "window", "yellow", "basket", "cloud",
+]
 
-# Each agent initially knows one word at its correct position.
+# Select eight different words for this run.
+selected_words = rng.sample(word_pool, N_AGENTS)
+answer = dict(zip(POSITIONS, selected_words))
+
+# Shuffle which message position each agent initially knows.
+starting_positions = POSITIONS.copy()
+rng.shuffle(starting_positions)
+
 states = {}
 
 for agent in range(N_AGENTS):
     record = {position: None for position in POSITIONS}
-    own_position = POSITIONS[agent]
+    own_position = starting_positions[agent]
     record[own_position] = answer[own_position]
     states[agent] = record
+
+print(f"Seed: {args.seed}")
 
 # Each agent communicates with its two neighbours in the ring.
 neighbors = {
