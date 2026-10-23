@@ -41,15 +41,22 @@ args = parser.parse_args()
 
 rng = random.Random(args.seed)
 
+# word_pool = [
+#     "maple", "river", "cobalt", "lantern",
+#     "meadow", "silver", "pebble", "sunrise",
+#     "apple", "bridge", "candle", "desert",
+#     "eagle", "forest", "garden", "harbor",
+#     "island", "jacket", "kitten", "lemon",
+#     "marble", "needle", "ocean", "pencil",
+#     "rabbit", "saddle", "temple", "valley",
+#     "window", "yellow", "basket", "cloud",
+# ]
+
 word_pool = [
-    "maple", "river", "cobalt", "lantern",
-    "meadow", "silver", "pebble", "sunrise",
-    "apple", "bridge", "candle", "desert",
-    "eagle", "forest", "garden", "harbor",
-    "island", "jacket", "kitten", "lemon",
-    "marble", "needle", "ocean", "pencil",
-    "rabbit", "saddle", "temple", "valley",
-    "window", "yellow", "basket", "cloud",
+    "sun", "moon", "star", "sky", "rain",
+    "wind", "snow", "cloud", "leaf", "tree",
+    "rock", "stone", "sand", "mud", "fire",
+    "ice", "wave", "river", "lake", "hill",
 ]
 
 # Select eight different words for this run.
@@ -94,16 +101,31 @@ def update_agent(current_state, received_states):
     response = client.chat(
         model=MODEL,
         messages=[
+                # "role": "system",
+                # "content": (
+                #     "Combine the records in records_to_combine. "
+                #     "For each position, keep the word found at that "
+                #     "position in any record. "
+                #     "Null means missing information, so it must not "
+                #     "replace a word. "
+                #     "If all records have null at a position, return null. "
+                #     "If different words conflict at a position, return null. "
+                #     "Return only the combined JSON record."
+                # ),
             {
                 "role": "system",
                 "content": (
-                    "Combine the records in records_to_combine. "
-                    "For each position, keep the word found at that "
-                    "position in any record. "
-                    "Null means missing information, so it must not "
-                    "replace a word. "
-                    "If all records have null at a position, return null. "
-                    "If different words conflict at a position, return null. "
+                    "You will receive several records with eight positions. "
+                    "Combine them into one record.\n\n"
+                    "Work on each position separately:\n"
+                    "1. Read that position in every record.\n"
+                    "2. Ignore null values. Null means no information.\n"
+                    "3. If you find a word, copy it exactly to the same position.\n"
+                    "4. If the same word appears more than once, keep it once.\n"
+                    "5. If there are no words, write null.\n"
+                    "6. If there are two different words at that position, write null.\n\n"
+                    "Do not move words between positions. "
+                    "Do not leave out a word just because another record has null. "
                     "Return only the combined JSON record."
                 ),
             },
