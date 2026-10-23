@@ -8,7 +8,8 @@ from ollama import Client
 
 client = Client(host="http://localhost:11434", timeout=180.0)
 
-MODEL = "qwen2.5:7b"
+# MODEL = "qwen2.5:7b"
+MODEL = "llama3.1:8b"
 N_AGENTS = 8
 N_ROUNDS = 3
 

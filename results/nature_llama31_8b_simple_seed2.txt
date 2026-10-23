@@ -1,0 +1,79 @@
+Seed: 2
+Model: llama3.1:8b
+
+ROUND 0
+Agent 0: ? | ? | ? | ? | ? | wave | ? | ?  (1/8 correct)
+Agent 1: ? | ? | ? | stone | ? | ? | ? | ?  (1/8 correct)
+Agent 2: ? | ? | ? | ? | ? | ? | sand | ?  (1/8 correct)
+Agent 3: moon | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 4: ? | star | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 5: ? | ? | ? | ? | ? | ? | ? | rock  (1/8 correct)
+Agent 6: ? | ? | lake | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 7: ? | ? | ? | ? | wind | ? | ? | ?  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
+Round 1: updating agent 3...
+Round 1: updating agent 4...
+Round 1: updating agent 5...
+Round 1: updating agent 6...
+Round 1: updating agent 7...
+
+ROUND 1
+Agent 0: ? | ? | ? | stone | wind | wave | ? | ?  (3/8 correct)
+Agent 1: ? | ? | ? | stone | ? | wave | sand | ?  (3/8 correct)
+Agent 2: moon | ? | ? | stone | ? | ? | sand | ?  (3/8 correct)
+Agent 3: moon | star | ? | ? | ? | ? | sand | ?  (3/8 correct)
+Agent 4: moon | star | ? | ? | ? | ? | ? | rock  (3/8 correct)
+Agent 5: ? | star | lake | ? | ? | ? | ? | rock  (3/8 correct)
+Agent 6: ? | ? | lake | ? | wind | ? | ? | rock  (3/8 correct)
+Agent 7: ? | ? | lake | ? | wind | wave | ? | ?  (3/8 correct)
+Group slot accuracy: 37.5%
+Agents with the complete correct message: 0/8
+Round 2: updating agent 0...
+Round 2: updating agent 1...
+Round 2: updating agent 2...
+Round 2: updating agent 3...
+Round 2: updating agent 4...
+Round 2: updating agent 5...
+Round 2: updating agent 6...
+Round 2: updating agent 7...
+
+ROUND 2
+Agent 0: ? | ? | lake | stone | wind | wave | sand | ?  (5/8 correct)
+Agent 1: moon | ? | ? | stone | wind | wave | sand | ?  (5/8 correct)
+Agent 2: moon | star | ? | stone | ? | wave | sand | ?  (5/8 correct)
+Agent 3: moon | star | ? | stone | ? | ? | sand | rock  (5/8 correct)
+Agent 4: moon | star | lake | ? | ? | ? | sand | rock  (5/8 correct)
+Agent 5: moon | star | lake | ? | wind | ? | ? | rock  (5/8 correct)
+Agent 6: ? | star | lake | ? | wind | wave | ? | rock  (5/8 correct)
+Agent 7: ? | ? | lake | stone | wind | wave | ? | rock  (5/8 correct)
+Group slot accuracy: 62.5%
+Agents with the complete correct message: 0/8
+Round 3: updating agent 0...
+Round 3: updating agent 1...
+Round 3: updating agent 2...
+Round 3: updating agent 3...
+Round 3: updating agent 4...
+Round 3: updating agent 5...
+Round 3: updating agent 6...
+Round 3: updating agent 7...
+
+ROUND 3
+Agent 0: moon | ? | lake | stone | wind | wave | sand | rock  (7/8 correct)
+Agent 1: moon | star | lake | stone | wind | wave | sand | ?  (7/8 correct)
+Agent 2: moon | star | ? | stone | wind | wave | sand | rock  (7/8 correct)
+Agent 3: moon | star | lake | stone | ? | wave | sand | rock  (7/8 correct)
+Agent 4: moon | star | lake | stone | wind | ? | sand | rock  (7/8 correct)
+Agent 5: moon | star | lake | ? | wind | wave | sand | rock  (7/8 correct)
+Agent 6: moon | star | lake | stone | wind | ? | ? | rock  (6/8 correct)
+Agent 7: ? | star | lake | stone | wind | wave | sand | rock  (7/8 correct)
+Group slot accuracy: 85.9%
+Agents with the complete correct message: 0/8
+
+Invalid responses: 0
+Model calls: 24
+Message deliveries: 48
+Total time: 122.7 seconds
