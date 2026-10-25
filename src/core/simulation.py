@@ -12,6 +12,9 @@ connections are eight undirected pairs of agent IDs 0..7, none selects the ring
 message-length accounting and automatic result files are still follow-up work
 """
 import json
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
 import random
 from time import perf_counter
 
@@ -230,7 +233,14 @@ def show_results(round_number, states, answer):
     print(f"Agents with the complete correct message: {scores['complete_agents']}/8")
 
 
-def run_simulation(connections=None, task_seed=1, verbose=True, *, client=None):
+def run_simulation(
+    connections=None,
+    task_seed=1,
+    verbose=True,
+    *,
+    client=None,
+    save_dir="results/runs",
+):
     """Run a fresh three-round LLM simulation and return a result dictionary.
 
     Supply an edge list directly; no file is required by the evolution code.
@@ -297,4 +307,23 @@ def run_simulation(connections=None, task_seed=1, verbose=True, *, client=None):
         print(f"Model calls: {model_calls}")
         print(f"Message deliveries: {message_deliveries}")
         print(f"Total time: {result['elapsed_seconds']:.1f} seconds")
+    if save_dir is not None:
+        folder = Path(save_dir)
+        folder.mkdir(parents=True, exist_ok=True)
+        timestamp = datetime.now(timezone.utc)
+        unique_id = uuid4().hex
+        filename = (
+            f"run_seed{task_seed}_"
+            f"{timestamp.strftime('%Y%m%dT%H%M%S')}_"
+            f"{unique_id}.json"
+        )
+        output_path = folder / filename
+        result["saved_at_utc"] = timestamp.isoformat()
+        result["saved_to"] = str(output_path)
+        # Exclusive creation prevents overwriting an existing result.
+        with output_path.open("x", encoding="utf-8") as handle:
+            json.dump(result, handle, indent=2, ensure_ascii=False)
+        if verbose:
+            print(f"Results saved to: {output_path}")
+
     return result
