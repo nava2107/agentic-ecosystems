@@ -1,0 +1,19 @@
+Network: networks/ring.json
+Seed: 1
+Neighbours: {"0": [7, 1], "1": [0, 2], "2": [1, 3], "3": [2, 4], "4": [3, 5], "5": [4, 6], "6": [5, 7], "7": [6, 0]}
+Model: llama3.1:8b
+
+ROUND 0
+Agent 0: ? | ? | star | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 1: ? | ? | ? | ? | ? | ? | sand | ?  (1/8 correct)
+Agent 2: ? | ? | ? | ? | sky | ? | ? | ?  (1/8 correct)
+Agent 3: rain | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 4: ? | lake | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 5: ? | ? | ? | leaf | ? | ? | ? | ?  (1/8 correct)
+Agent 6: ? | ? | ? | ? | ? | cloud | ? | ?  (1/8 correct)
+Agent 7: ? | ? | ? | ? | ? | ? | ? | fire  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
