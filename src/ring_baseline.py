@@ -38,6 +38,10 @@ POSITIONS = [f"position_{i}" for i in range(1, 9)]
 # python -u src/ring_baseline.py --seed 3 2>&1 | tee results/ring_7b_seed3_01.txt
 parser = argparse.ArgumentParser()
 parser.add_argument("--seed", type=int, default=1)
+parser.add_argument(
+    "--network",
+    help="Optional JSON file listing undirected connections; default is the ring.",
+)
 args = parser.parse_args()
 
 rng = random.Random(args.seed)
@@ -78,14 +82,60 @@ for agent in range(N_AGENTS):
 
 print(f"Seed: {args.seed}")
 
-# Each agent communicates with its two neighbours in the ring.
-neighbors = {
-    agent: [
-        (agent - 1) % N_AGENTS,
-        (agent + 1) % N_AGENTS,
-    ]
-    for agent in range(N_AGENTS)
-}
+# Each pair in a network file is one two-way connection.
+def load_neighbors(network_file):
+    if network_file is None:
+        # Preserve the original ring AND its message ordering.
+        return {
+            agent: [(agent - 1) % N_AGENTS, (agent + 1) % N_AGENTS]
+            for agent in range(N_AGENTS)
+        }
+
+    with open(network_file, encoding="utf-8") as handle:
+        connections = json.load(handle)
+
+    if not isinstance(connections, list) or len(connections) != 8:
+        raise ValueError("The network must contain exactly eight connections.")
+
+    result = {agent: [] for agent in range(N_AGENTS)}
+    seen = set()
+
+    for pair in connections:
+        if not isinstance(pair, list) or len(pair) != 2:
+            raise ValueError("Each connection must contain two agent numbers.")
+        a, b = pair
+        if any(type(node) is not int or not 0 <= node < N_AGENTS for node in pair):
+            raise ValueError("Agent numbers must be integers from 0 to 7.")
+        if a == b:
+            raise ValueError("An agent cannot connect to itself.")
+        edge = tuple(sorted(pair))
+        if edge in seen:
+            raise ValueError("Duplicate connections are not allowed.")
+        seen.add(edge)
+        result[a].append(b)
+        result[b].append(a)
+
+    # Every agent must be reachable from agent 0.
+    reached = {0}
+    pending = [0]
+    while pending:
+        for neighbor in result[pending.pop()]:
+            if neighbor not in reached:
+                reached.add(neighbor)
+                pending.append(neighbor)
+    if len(reached) != N_AGENTS:
+        raise ValueError("The network must connect all eight agents together.")
+
+    # File row order should not change the order of received messages.
+    # Cyclic ordering also reproduces the original ring's left/right order.
+    for agent in result:
+        result[agent].sort(key=lambda neighbor: (agent - neighbor) % N_AGENTS)
+    return result
+
+
+neighbors = load_neighbors(args.network)
+print(f"Network: {args.network or 'default ring'}")
+print(f"Neighbours: {json.dumps(neighbors)}")
 
 output_schema = {
     "type": "object",
@@ -239,5 +289,5 @@ for round_number in range(1, N_ROUNDS + 1):
 
 print(f"\nInvalid responses: {invalid_responses}")
 print(f"Model calls: {N_AGENTS * N_ROUNDS}")
-print(f"Message deliveries: {N_AGENTS * 2 * N_ROUNDS}")
+print(f"Message deliveries: {sum(len(items) for items in neighbors.values()) * N_ROUNDS}")
 print(f"Total time: {perf_counter() - started:.1f} seconds")
