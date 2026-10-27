@@ -1,0 +1,79 @@
+Seed: 3
+Model: qwen2.5:7b
+
+ROUND 0
+Agent 0: ? | ? | ? | ? | ? | ? | ? | marble  (1/8 correct)
+Agent 1: ? | ? | ? | ? | ? | lemon | ? | ?  (1/8 correct)
+Agent 2: ? | ? | ? | ? | ? | ? | cloud | ?  (1/8 correct)
+Agent 3: ? | ? | jacket | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 4: ? | ? | ? | meadow | ? | ? | ? | ?  (1/8 correct)
+Agent 5: harbor | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 6: ? | ? | ? | ? | desert | ? | ? | ?  (1/8 correct)
+Agent 7: ? | kitten | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
+Round 1: updating agent 3...
+Round 1: updating agent 4...
+Round 1: updating agent 5...
+Round 1: updating agent 6...
+Round 1: updating agent 7...
+
+ROUND 1
+Agent 0: ? | kitten | ? | ? | ? | lemon | ? | marble  (3/8 correct)
+Agent 1: ? | ? | ? | ? | ? | lemon | cloud | marble  (3/8 correct)
+Agent 2: ? | ? | jacket | ? | ? | lemon | cloud | ?  (3/8 correct)
+Agent 3: ? | ? | jacket | meadow | ? | ? | cloud | ?  (3/8 correct)
+Agent 4: harbor | ? | jacket | meadow | ? | ? | ? | ?  (3/8 correct)
+Agent 5: harbor | ? | ? | meadow | desert | ? | ? | ?  (3/8 correct)
+Agent 6: harbor | kitten | ? | ? | desert | ? | ? | ?  (3/8 correct)
+Agent 7: ? | kitten | ? | ? | desert | ? | ? | marble  (3/8 correct)
+Group slot accuracy: 37.5%
+Agents with the complete correct message: 0/8
+Round 2: updating agent 0...
+Round 2: updating agent 1...
+Round 2: updating agent 2...
+Round 2: updating agent 3...
+Round 2: updating agent 4...
+Round 2: updating agent 5...
+Round 2: updating agent 6...
+Round 2: updating agent 7...
+
+ROUND 2
+Agent 0: ? | kitten | ? | ? | desert | lemon | cloud | marble  (5/8 correct)
+Agent 1: ? | kitten | jacket | ? | ? | lemon | cloud | marble  (5/8 correct)
+Agent 2: ? | ? | jacket | meadow | ? | lemon | cloud | ?  (4/8 correct)
+Agent 3: harbor | ? | jacket | meadow | ? | lemon | cloud | ?  (5/8 correct)
+Agent 4: harbor | ? | jacket | meadow | ? | ? | cloud | ?  (4/8 correct)
+Agent 5: harbor | kitten | jacket | meadow | desert | ? | ? | ?  (5/8 correct)
+Agent 6: harbor | kitten | ? | meadow | desert | ? | ? | marble  (5/8 correct)
+Agent 7: ? | kitten | ? | ? | desert | lemon | ? | marble  (4/8 correct)
+Group slot accuracy: 57.8%
+Agents with the complete correct message: 0/8
+Round 3: updating agent 0...
+Round 3: updating agent 1...
+Round 3: updating agent 2...
+Round 3: updating agent 3...
+Round 3: updating agent 4...
+Round 3: updating agent 5...
+Round 3: updating agent 6...
+Round 3: updating agent 7...
+
+ROUND 3
+Agent 0: ? | kitten | jacket | ? | desert | lemon | cloud | marble  (6/8 correct)
+Agent 1: ? | kitten | jacket | meadow | desert | lemon | cloud | marble  (7/8 correct)
+Agent 2: harbor | kitten | jacket | meadow | ? | lemon | cloud | ?  (6/8 correct)
+Agent 3: harbor | ? | jacket | meadow | ? | lemon | cloud | ?  (5/8 correct)
+Agent 4: harbor | kitten | jacket | meadow | desert | lemon | cloud | ?  (7/8 correct)
+Agent 5: harbor | kitten | jacket | meadow | desert | ? | ? | marble  (6/8 correct)
+Agent 6: harbor | kitten | jacket | meadow | desert | lemon | ? | marble  (7/8 correct)
+Agent 7: ? | kitten | ? | ? | desert | lemon | cloud | marble  (5/8 correct)
+Group slot accuracy: 76.6%
+Agents with the complete correct message: 0/8
+
+Invalid responses: 0
+Model calls: 24
+Message deliveries: 48
+Total time: 118.4 seconds

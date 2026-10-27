@@ -1,0 +1,79 @@
+Seed: 3
+Model: llama3.1:8b
+
+ROUND 0
+Agent 0: ? | ? | ? | ? | ? | ? | ? | hill  (1/8 correct)
+Agent 1: ? | ? | ? | ? | ? | fire | ? | ?  (1/8 correct)
+Agent 2: ? | ? | ? | ? | ? | ? | tree | ?  (1/8 correct)
+Agent 3: ? | ? | river | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 4: ? | ? | ? | rain | ? | ? | ? | ?  (1/8 correct)
+Agent 5: cloud | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 6: ? | ? | ? | ? | stone | ? | ? | ?  (1/8 correct)
+Agent 7: ? | lake | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
+Round 1: updating agent 3...
+Round 1: updating agent 4...
+Round 1: updating agent 5...
+Round 1: updating agent 6...
+Round 1: updating agent 7...
+
+ROUND 1
+Agent 0: ? | lake | ? | ? | ? | fire | ? | hill  (3/8 correct)
+Agent 1: ? | ? | ? | ? | ? | fire | tree | hill  (3/8 correct)
+Agent 2: ? | ? | river | ? | ? | fire | tree | ?  (3/8 correct)
+Agent 3: ? | ? | river | rain | ? | ? | tree | ?  (3/8 correct)
+Agent 4: cloud | ? | river | rain | ? | ? | ? | ?  (3/8 correct)
+Agent 5: cloud | ? | ? | rain | stone | ? | ? | ?  (3/8 correct)
+Agent 6: cloud | lake | ? | ? | stone | ? | ? | ?  (3/8 correct)
+Agent 7: ? | lake | ? | ? | stone | ? | ? | hill  (3/8 correct)
+Group slot accuracy: 37.5%
+Agents with the complete correct message: 0/8
+Round 2: updating agent 0...
+Round 2: updating agent 1...
+Round 2: updating agent 2...
+Round 2: updating agent 3...
+Round 2: updating agent 4...
+Round 2: updating agent 5...
+Round 2: updating agent 6...
+Round 2: updating agent 7...
+
+ROUND 2
+Agent 0: ? | lake | ? | ? | stone | fire | tree | hill  (5/8 correct)
+Agent 1: ? | lake | river | ? | ? | fire | tree | hill  (5/8 correct)
+Agent 2: ? | ? | river | rain | ? | fire | tree | hill  (5/8 correct)
+Agent 3: cloud | ? | river | rain | ? | fire | tree | ?  (5/8 correct)
+Agent 4: cloud | ? | river | rain | stone | ? | tree | ?  (5/8 correct)
+Agent 5: cloud | lake | river | rain | stone | ? | ? | ?  (5/8 correct)
+Agent 6: cloud | lake | ? | rain | stone | ? | ? | hill  (5/8 correct)
+Agent 7: cloud | lake | ? | ? | stone | fire | ? | hill  (5/8 correct)
+Group slot accuracy: 62.5%
+Agents with the complete correct message: 0/8
+Round 3: updating agent 0...
+Round 3: updating agent 1...
+Round 3: updating agent 2...
+Round 3: updating agent 3...
+Round 3: updating agent 4...
+Round 3: updating agent 5...
+Round 3: updating agent 6...
+Round 3: updating agent 7...
+
+ROUND 3
+Agent 0: cloud | lake | river | ? | stone | fire | tree | hill  (7/8 correct)
+Agent 1: ? | lake | river | rain | stone | fire | tree | hill  (7/8 correct)
+Agent 2: cloud | lake | river | rain | ? | fire | tree | hill  (7/8 correct)
+Agent 3: cloud | ? | river | rain | stone | fire | tree | hill  (7/8 correct)
+Agent 4: cloud | lake | river | rain | stone | fire | tree | ?  (7/8 correct)
+Agent 5: cloud | lake | river | rain | stone | ? | tree | ?  (6/8 correct)
+Agent 6: cloud | lake | river | rain | stone | fire | ? | hill  (7/8 correct)
+Agent 7: cloud | lake | ? | rain | stone | fire | tree | hill  (7/8 correct)
+Group slot accuracy: 85.9%
+Agents with the complete correct message: 0/8
+
+Invalid responses: 0
+Model calls: 24
+Message deliveries: 48
+Total time: 126.4 seconds

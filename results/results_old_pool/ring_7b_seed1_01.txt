@@ -1,0 +1,79 @@
+Seed: 1
+Model: qwen2.5:7b
+
+ROUND 0
+Agent 0: ? | kitten | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 1: ? | ? | valley | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 2: apple | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 3: ? | ? | ? | ? | rabbit | ? | ? | ?  (1/8 correct)
+Agent 4: ? | ? | ? | ? | ? | cobalt | ? | ?  (1/8 correct)
+Agent 5: ? | ? | ? | saddle | ? | ? | ? | ?  (1/8 correct)
+Agent 6: ? | ? | ? | ? | ? | ? | cloud | ?  (1/8 correct)
+Agent 7: ? | ? | ? | ? | ? | ? | ? | lantern  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
+Round 1: updating agent 3...
+Round 1: updating agent 4...
+Round 1: updating agent 5...
+Round 1: updating agent 6...
+Round 1: updating agent 7...
+
+ROUND 1
+Agent 0: ? | kitten | valley | ? | ? | ? | ? | lantern  (3/8 correct)
+Agent 1: apple | kitten | valley | ? | ? | ? | ? | ?  (3/8 correct)
+Agent 2: apple | ? | valley | ? | rabbit | ? | ? | ?  (3/8 correct)
+Agent 3: apple | ? | ? | ? | rabbit | cobalt | ? | ?  (3/8 correct)
+Agent 4: ? | ? | ? | saddle | rabbit | cobalt | ? | ?  (3/8 correct)
+Agent 5: ? | ? | ? | saddle | ? | cobalt | cloud | ?  (3/8 correct)
+Agent 6: ? | ? | ? | saddle | ? | ? | cloud | lantern  (3/8 correct)
+Agent 7: ? | kitten | ? | ? | ? | ? | cloud | lantern  (3/8 correct)
+Group slot accuracy: 37.5%
+Agents with the complete correct message: 0/8
+Round 2: updating agent 0...
+Round 2: updating agent 1...
+Round 2: updating agent 2...
+Round 2: updating agent 3...
+Round 2: updating agent 4...
+Round 2: updating agent 5...
+Round 2: updating agent 6...
+Round 2: updating agent 7...
+
+ROUND 2
+Agent 0: apple | kitten | valley | ? | ? | ? | cloud | lantern  (5/8 correct)
+Agent 1: apple | kitten | valley | ? | rabbit | ? | ? | lantern  (5/8 correct)
+Agent 2: apple | kitten | valley | ? | rabbit | cobalt | ? | ?  (5/8 correct)
+Agent 3: apple | ? | valley | saddle | rabbit | cobalt | ? | ?  (5/8 correct)
+Agent 4: ? | ? | ? | saddle | rabbit | cobalt | ? | ?  (3/8 correct)
+Agent 5: ? | ? | ? | saddle | rabbit | cobalt | cloud | lantern  (5/8 correct)
+Agent 6: ? | kitten | ? | saddle | ? | cobalt | cloud | lantern  (5/8 correct)
+Agent 7: ? | kitten | valley | saddle | ? | ? | cloud | lantern  (5/8 correct)
+Group slot accuracy: 59.4%
+Agents with the complete correct message: 0/8
+Round 3: updating agent 0...
+Round 3: updating agent 1...
+Round 3: updating agent 2...
+Round 3: updating agent 3...
+Round 3: updating agent 4...
+Round 3: updating agent 5...
+Round 3: updating agent 6...
+Round 3: updating agent 7...
+
+ROUND 3
+Agent 0: apple | kitten | valley | saddle | rabbit | ? | cloud | lantern  (7/8 correct)
+Agent 1: apple | kitten | valley | ? | rabbit | cobalt | cloud | lantern  (7/8 correct)
+Agent 2: apple | kitten | valley | ? | rabbit | cobalt | ? | lantern  (6/8 correct)
+Agent 3: apple | kitten | valley | saddle | rabbit | cobalt | ? | ?  (6/8 correct)
+Agent 4: ? | ? | valley | saddle | rabbit | cobalt | cloud | lantern  (6/8 correct)
+Agent 5: ? | kitten | ? | saddle | rabbit | cobalt | cloud | lantern  (6/8 correct)
+Agent 6: ? | kitten | valley | saddle | rabbit | cobalt | cloud | lantern  (7/8 correct)
+Agent 7: apple | kitten | valley | saddle | ? | ? | cloud | lantern  (6/8 correct)
+Group slot accuracy: 79.7%
+Agents with the complete correct message: 0/8
+
+Invalid responses: 0
+Model calls: 24
+Message deliveries: 48
+Total time: 122.6 seconds
