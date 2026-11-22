@@ -214,3 +214,72 @@ def test_saved_file_contains_everything(tmp_path):
     first = saved["calls"][0]
     assert json.loads(first["user_prompt"])["records_to_combine"][-1] == \
         saved["history"][0]["states"][str(first["agent"])]
+
+
+# ---- run information -----------------------------------------------------
+
+class FakeOllamaClient(DeterministicClient):
+    """Pretends to be Ollama (backend 'ollama') so the saved run information can be checked."""
+    backend = "ollama"
+
+    def __init__(self, version="0.0.test", size=4_000, size_vram=3_000):
+        self._client = SimpleNamespace(
+            get=lambda path: SimpleNamespace(json=lambda: {"version": version}))
+        self.size, self.size_vram = size, size_vram
+
+    def list(self):
+        return SimpleNamespace(models=[
+            SimpleNamespace(model=simulation.MODEL, digest="sha256:test", details=None)])
+
+    def ps(self):
+        return SimpleNamespace(models=[SimpleNamespace(
+            model=simulation.MODEL, size=self.size, size_vram=self.size_vram)])
+
+    def chat(self, **kwargs):
+        response = super().chat(**kwargs)
+        response.prompt_eval_count = 1  # always below the estimate
+        return response
+
+
+def test_offline_run_is_labelled_as_test():
+    result = run(RING)
+    assert result["run_type"] == "offline-test"
+    assert result["llm_calls"] == 0
+    assert result["model_calls"] == 24
+    env = result["environment"]
+    assert env["ollama_server_version"] is None
+    assert env["model_placement"] is None
+    assert result["settings"]["ollama_host"] is None
+
+
+def test_llm_run_records_server_and_hardware():
+    result = run(RING, client=FakeOllamaClient())
+    assert result["run_type"] == "llm"
+    assert result["llm_calls"] == 24
+    env = result["environment"]
+    assert env["ollama_server_version"] == "0.0.test"
+    assert env["model_placement"] == {
+        "size_bytes": 4_000, "size_vram_bytes": 3_000, "gpu_fraction": 0.75}
+    for key in ("system", "machine", "cpu", "cpu_count", "memory_bytes"):
+        assert key in env["hardware"], key
+    assert result["model_info"]["digest"] == "sha256:test"
+
+
+def test_missing_server_information_does_not_stop_run():
+    client = FakeOllamaClient()
+    client._client = None  # version request fails
+    client.ps = lambda: (_ for _ in ()).throw(ConnectionError("ps failed"))
+    result = run(RING, client=client)
+    assert result["environment"]["ollama_server_version"] is None
+    assert result["environment"]["model_placement"] is None
+    assert result["accuracy"] == result["ideal_accuracy_by_round"][-1]
+
+
+def test_saved_file_describes_the_run(tmp_path):
+    run_simulation(RING, task_seed=2, verbose=False, client=FakeOllamaClient(),
+                   save_dir=tmp_path, network_name="ring")
+    saved = json.loads(next(tmp_path.glob("run_ring_seed2_*.json")).read_text())
+    assert saved["run_type"] == "llm"
+    assert saved["environment"]["ollama_server_version"] == "0.0.test"
+    assert saved["environment"]["hardware"]["cpu_count"] is not None
+    assert saved["communication"]["message_deliveries"] == 48

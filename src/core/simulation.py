@@ -17,6 +17,7 @@ error handling (the same for every network):
 """
 import json
 import math
+import os
 import platform
 import subprocess
 from datetime import datetime, timezone
@@ -355,6 +356,74 @@ def describe_model(client):
         raise RuntimeError(f"Model {MODEL} is not installed in Ollama.")
     return info
 
+def run_command(*args):
+    """Output of a system command, or None if it is unavailable."""
+    try:
+        return subprocess.run(
+            list(args), capture_output=True, text=True, check=True, timeout=5,
+        ).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def describe_hardware():
+    """The machine running the simulation (Ollama runs on the same machine via localhost)."""
+    system = platform.system()
+    cpu = memory_bytes = None
+    if system == "Darwin":
+        cpu = run_command("sysctl", "-n", "machdep.cpu.brand_string")
+        memory = run_command("sysctl", "-n", "hw.memsize")
+        memory_bytes = int(memory) if memory and memory.isdigit() else None
+    elif system == "Linux":
+        try:
+            for line in Path("/proc/cpuinfo").read_text().splitlines():
+                if line.startswith("model name"):
+                    cpu = line.split(":", 1)[1].strip()
+                    break
+            for line in Path("/proc/meminfo").read_text().splitlines():
+                if line.startswith("MemTotal"):
+                    memory_bytes = int(line.split()[1]) * 1024
+                    break
+        except OSError:
+            pass
+    return {
+        "system": system,
+        "os_release": platform.release(),
+        "machine": platform.machine(),
+        "cpu": cpu or platform.processor() or None,
+        "cpu_count": os.cpu_count(),
+        "memory_bytes": memory_bytes,
+    }
+
+
+def describe_ollama_server(client):
+    """Ollama server version, or None for offline test clients or if it cannot be read."""
+    if getattr(client, "backend", "ollama") != "ollama":
+        return None
+    try:
+        return client._client.get("/api/version").json()["version"]
+    except Exception:  # version is informative only and must not stop a run
+        return None
+
+
+def describe_model_placement(client):
+    """How much of the loaded model sits in GPU memory (read after the run, while loaded)."""
+    if getattr(client, "backend", "ollama") != "ollama":
+        return None
+    try:
+        for entry in client.ps().models:
+            if entry.model == MODEL:
+                size, size_vram = entry.size, entry.size_vram
+                return {
+                    "size_bytes": size,
+                    "size_vram_bytes": size_vram,
+                    "gpu_fraction": round(size_vram / size, 3) if size else None,
+                }
+    except Exception:  # placement is informative only and must not stop a run
+        return None
+    return None
+
+
 def describe_environment():
     """Code version and package versions; missing information is stored as None."""
     def git(*args):
@@ -403,6 +472,8 @@ def run_simulation(
         from ollama import Client
         client = Client(host=OLLAMA_HOST, timeout=OLLAMA_TIMEOUT_SECONDS)
     model_info = describe_model(client)
+    real_llm = model_info["backend"] == "ollama"
+    ollama_server_version = describe_ollama_server(client)
 
     started = perf_counter()
     invalid_responses = 0
@@ -473,8 +544,16 @@ def run_simulation(
         **budget,
     }
 
+    environment = describe_environment()
+    environment["hardware"] = describe_hardware()
+    environment["ollama_server_version"] = ollama_server_version
+    environment["model_placement"] = describe_model_placement(client)
+
     result = {
         **measure(states, answer),
+        # "llm" = real Ollama calls; anything else is an offline test that never called a model.
+        "run_type": "llm" if real_llm else "offline-test",
+        "llm_calls": model_calls if real_llm else 0,
         "task_seed": task_seed,
         "network_name": network_name,
         "model": model_info["name"],
@@ -501,13 +580,14 @@ def run_simulation(
         "ideal_accuracy_by_round": expected_forwarding_accuracy(neighbors),
         "accuracy_by_round": [entry["accuracy"] for entry in history],
         "elapsed_seconds": perf_counter() - started,
-        "environment": describe_environment(),
+        "environment": environment,
         "answer": answer.copy(),
         "history": history,
         "calls": calls,
     }
     if verbose:
-        print(f"\nInvalid responses: {invalid_responses}")
+        print(f"\nRun type: {result['run_type']}")
+        print(f"Invalid responses: {invalid_responses}")
         print(f"Model calls: {model_calls}")
         print(f"Message deliveries: {message_deliveries}")
         print(f"Message characters sent: {communication['total_message_chars']} "
