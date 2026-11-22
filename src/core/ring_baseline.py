@@ -1,4 +1,4 @@
-"""terminal entry point; the reusable implementation is in simulation.py.
+"""running one simulation from the terminal (the actual simulation is in simulation.py)
 
 python src/core/ring_baseline.py --seed 1                                   # ring, Llama
 python src/core/ring_baseline.py --seed 1 --network networks/star.json      # star, Llama

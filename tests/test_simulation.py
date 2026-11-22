@@ -1,6 +1,6 @@
-"""Handoff checks for src/core/simulation.py (no Ollama needed).
+"""tests for src/core/simulation.py, ollama is not needed
 
-Run from the project folder:  python -m pytest tests -q
+run from the project folder: python -m pytest tests -q
 """
 import json
 import sys
@@ -11,9 +11,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src" / "core"))
 
-import simulation  # noqa: E402
-from deterministic_client import DeterministicClient  # noqa: E402
-from simulation import POSITIONS, build_neighbors, measure, run_simulation  # noqa: E402
+import simulation
+from deterministic_client import DeterministicClient
+from simulation import POSITIONS, build_neighbors, measure, run_simulation
 
 NETWORKS = Path(__file__).resolve().parents[1] / "networks"
 RING = json.loads((NETWORKS / "ring.json").read_text())
@@ -26,7 +26,7 @@ def run(connections, seed=1, client=None, **kwargs):
 
 
 class FixedReplyClient:
-    """Fake model that always answers with the same text."""
+    """fake model that always gives the same answer"""
     backend = "test"
 
     def __init__(self, content):
@@ -35,9 +35,7 @@ class FixedReplyClient:
     def chat(self, **kwargs):
         return SimpleNamespace(message=SimpleNamespace(content=self.content))
 
-
-# ---- deterministic forwarding --------------------------------------------
-
+#deterministic forwarding
 def test_ring_forwarding_matches_theory():
     result = run(RING)
     assert result["accuracy_by_round"] == [0.125, 0.375, 0.625, 0.875]
@@ -54,12 +52,10 @@ def test_default_ring_equals_ring_file():
 def test_star_forwarding_matches_theory():
     result = run(STAR)
     assert result["accuracy_by_round"] == result["ideal_accuracy_by_round"]
-    assert result["accuracy_by_round"][2:] == [1.0, 1.0]  # diameter 2
+    assert result["accuracy_by_round"][2:] == [1.0, 1.0]  # everyone is max 2 steps away
     assert result["complete_agents"] == 8
 
-
-# ---- fresh states between runs -------------------------------------------
-
+#fresh states between runs
 def strip_timing(result):
     return {k: v for k, v in result.items() if k not in ("elapsed_seconds", "environment")}
 
@@ -83,9 +79,7 @@ def test_seed_must_be_integer(seed):
     with pytest.raises(ValueError):
         run(RING, seed=seed)
 
-
-# ---- network validation --------------------------------------------------
-
+# netwrok validation
 BAD_NETWORKS = {
     "too_few": RING[:7],
     "too_many": RING + [[0, 4]],
@@ -117,9 +111,7 @@ def test_row_order_does_not_change_neighbours():
     assert build_neighbors(list(reversed(STAR))) == build_neighbors(STAR)
     assert build_neighbors([[b, a] for a, b in RING]) == build_neighbors(RING)
 
-
-# ---- scoring -------------------------------------------------------------
-
+# scoring
 def test_measure():
     answer = {p: f"w{i}" for i, p in enumerate(POSITIONS)}
     states = {agent: {p: None for p in POSITIONS} for agent in range(8)}
@@ -131,8 +123,7 @@ def test_measure():
     assert scores["accuracy"] == (8 + 7 + 1) / 64
     assert scores["complete_agents"] == 1
 
-
-# ---- error handling and the communication budget -------------------------
+# error handling and the communication budget
 
 def test_malformed_output_is_invalid_and_keeps_state():
     result = run(RING, client=FixedReplyClient("not json"))
@@ -160,7 +151,7 @@ def test_connection_errors_abort_and_save_nothing(tmp_path):
 
 
 def test_every_valid_network_fits_the_context():
-    # With 8 edges the largest possible degree is 7 (star).
+    # with 8 edges the most neighbours anyone can have is 7 (star)
     budget = simulation.check_context_budget(build_neighbors(STAR))
     assert budget["max_incoming_messages"] == 7
     assert budget["worst_case_prompt_tokens"] <= budget["available_prompt_tokens"]
@@ -188,13 +179,11 @@ def test_communication_is_measured_identically_for_networks():
     for result in (ring, star):
         comm = result["communication"]
         assert comm["max_message_chars_allowed"] == simulation.MAX_MESSAGE_CHARS
-        assert comm["message_deliveries"] == 16 * 3  # 8 edges, both directions, 3 rounds
+        assert comm["message_deliveries"] == 16 * 3  # 8 edges, both ways, 3 rounds
         assert comm["total_message_chars"] == sum(comm["message_chars_per_round"])
     assert star["communication"]["max_incoming_messages"] == 7
 
-
-# ---- logging -------------------------------------------------------------
-
+#logging
 def test_saved_file_contains_everything(tmp_path):
     result = run_simulation(STAR, task_seed=3, verbose=False, client=DeterministicClient(),
                             save_dir=tmp_path, network_name="star")
@@ -210,16 +199,14 @@ def test_saved_file_contains_everything(tmp_path):
     assert saved["connections_input"] == STAR
     assert len(saved["calls"]) == 24
     assert saved["accuracy"] == result["accuracy"]
-    # The exact user prompt of every call is stored.
+    # checking that the exact prompt of every call is saved
     first = saved["calls"][0]
     assert json.loads(first["user_prompt"])["records_to_combine"][-1] == \
         saved["history"][0]["states"][str(first["agent"])]
 
-
-# ---- run information -----------------------------------------------------
-
+# run information
 class FakeOllamaClient(DeterministicClient):
-    """Pretends to be Ollama (backend 'ollama') so the saved run information can be checked."""
+    """pretends to be ollama so we can check what gets saved about the run"""
     backend = "ollama"
 
     def __init__(self, version="0.0.test", size=4_000, size_vram=3_000):
@@ -237,7 +224,7 @@ class FakeOllamaClient(DeterministicClient):
 
     def chat(self, **kwargs):
         response = super().chat(**kwargs)
-        response.prompt_eval_count = 1  # always below the estimate
+        response.prompt_eval_count = 1  # always under the estimate
         return response
 
 
@@ -267,7 +254,7 @@ def test_llm_run_records_server_and_hardware():
 
 def test_missing_server_information_does_not_stop_run():
     client = FakeOllamaClient()
-    client._client = None  # version request fails
+    client._client = None  # so getting the version fails
     client.ps = lambda: (_ for _ in ()).throw(ConnectionError("ps failed"))
     result = run(RING, client=client)
     assert result["environment"]["ollama_server_version"] is None

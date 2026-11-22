@@ -1,19 +1,16 @@
-"""reusable simulator
+"""simulation of 8 llm agents passing word records around a network
 
-can be used with:
+usage:
+    from simulation import run_simulation
+    result = run_simulation(connections, task_seed=1, verbose=False)
+    score = result["accuracy"]   # between 0 and 1
 
-from simulation import run_simulation
+connections is a list of eight pairs of agents (0-7), None gives the ring
 
-result = run_simulation(connections, task_seed=1, verbose=False)
-score = result["accuracy"]
-
-run_simulation(connections, task_seed=1) returns accuracy between 0 and 1
-connections are eight undirected pairs of agent IDs 0..7, none selects the ring
-
-error handling (the same for every network):
-- invalid network, task seed or communication budget -> ValueError before any model call
-- malformed or over-budget model output -> counted in invalid_responses, agent keeps its old state
-- Ollama / connection failures -> exception is raised, the run is aborted and nothing is saved
+errors are handled the same way for every network:
+    bad network, seed or budget: ValueError before any model is called
+    broken or too long model answer: counted as invalid, agent keeps its old record
+    ollama/connection problems: the run stops and nothing is saved
 """
 import json
 import math
@@ -32,7 +29,7 @@ MODEL = "llama3.1:8b"
 N_AGENTS = 8
 N_ROUNDS = 3
 
-# Ollama settings, used for every call and saved in every result file.
+# ollama settings, the same for every call and saved with every run
 OLLAMA_HOST = "http://localhost:11434"
 OLLAMA_TIMEOUT_SECONDS = 180.0
 MODEL_OPTIONS = {
@@ -41,15 +38,15 @@ MODEL_OPTIONS = {
     "num_ctx": 2048,
 }
 
-# Communication budget: the SAME limits apply to every network.
-# One message = the JSON text of one agent's record, exactly as it appears in the prompt.
+# communication budget, same limits for every network
+# one message is the json text of one agent's record, as it looks in the prompt
 MAX_MESSAGE_CHARS = 256
-# Pessimistic token estimate used for the context check (JSON is roughly 3 chars per token).
+# token estimate for the context check, on the safe side (json is closer to 3 chars per token)
 CHARS_PER_TOKEN_ESTIMATE = 2
-# Allowance for the role headers that Ollama's chat template adds around the messages.
+# extra tokens for the role headers ollama adds around the messages
 CHAT_TEMPLATE_TOKENS = 64
 
-# Results are saved relative to the project folder, not the folder the script is run from.
+# saving results in the project folder no matter where the script is run from
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SAVE_DIR = PROJECT_ROOT / "results" / "runs"
 
@@ -90,7 +87,7 @@ word_pool = [
 ]
 
 def message_chars(record):
-    """Size of one message: the JSON text of a record, as it appears in the prompt."""
+    """size of one message in characters"""
     return len(json.dumps(record))
 
 
@@ -107,15 +104,15 @@ def estimate_tokens(text_chars):
     return math.ceil(text_chars / CHARS_PER_TOKEN_ESTIMATE) + CHAT_TEMPLATE_TOKENS
 
 
-# A complete record of the longest words must fit in one message, otherwise
-# the budget would make the task impossible.
+# a full record with the longest words has to fit in one message,
+# otherwise the task would be impossible
 if message_chars({p: max(word_pool, key=len) for p in POSITIONS}) > MAX_MESSAGE_CHARS:
     raise ValueError("MAX_MESSAGE_CHARS is too small for a complete record.")
 
 
 def build_neighbors(connections=None):
     if connections is None:
-        # Preserve the original ring AND its message ordering.
+        # the original ring, with the same message order as before
         return {
             agent: [(agent - 1) % N_AGENTS, (agent + 1) % N_AGENTS]
             for agent in range(N_AGENTS)
@@ -142,7 +139,7 @@ def build_neighbors(connections=None):
         result[a].append(b)
         result[b].append(a)
 
-    # Every agent must be reachable from agent 0.
+    # checking that every agent can be reached from agent 0
     reached = {0}
     pending = [0]
     while pending:
@@ -153,22 +150,22 @@ def build_neighbors(connections=None):
     if len(reached) != N_AGENTS:
         raise ValueError("The network must connect all eight agents together.")
 
-    # File row order should not change the order of received messages.
-    # Cyclic ordering also reproduces the original ring's left/right order.
+    # sorting so the order of the pairs in the file doesn't matter
+    # (this also keeps the left/right order of the original ring)
     for agent in result:
         result[agent].sort(key=lambda neighbor: (agent - neighbor) % N_AGENTS)
     return result
 
 
 def worst_case_prompt_tokens(n_incoming):
-    """Estimated prompt size when every incoming message and the own record are at the limit."""
+    """estimated prompt size if every message is as long as allowed"""
     empty_prompt_chars = len(SYSTEM_PROMPT) + len(build_user_prompt([], {}))
     records_chars = (n_incoming + 1) * MAX_MESSAGE_CHARS + n_incoming * len(", ")
     return estimate_tokens(empty_prompt_chars - len("{}") + records_chars)
 
 
 def check_context_budget(neighbors):
-    """Check that the agent with the most neighbours can still fit all its messages."""
+    """checking that the agent with the most neighbours can fit all its messages"""
     max_incoming = max(len(found) for found in neighbors.values())
     needed = worst_case_prompt_tokens(max_incoming)
     available = MODEL_OPTIONS["num_ctx"] - MODEL_OPTIONS["num_predict"]
@@ -185,7 +182,7 @@ def check_context_budget(neighbors):
 
 
 def expected_forwarding_accuracy(neighbors, rounds=N_ROUNDS):
-    """Accuracy per round if every agent merged perfectly (one hop per round)."""
+    """accuracy per round if every agent merged perfectly, info moves one step per round"""
     accuracies = []
     for round_number in range(rounds + 1):
         known = 0
@@ -204,11 +201,11 @@ def create_task(task_seed):
     if type(task_seed) is not int:
         raise ValueError("task_seed must be an integer.")
     rng = random.Random(task_seed)
-    # Select eight different words for this run.
+    # picking eight different words for this run
     selected_words = rng.sample(word_pool, N_AGENTS)
     answer = dict(zip(POSITIONS, selected_words))
     
-    # Shuffle which message position each agent initially knows.
+    # shuffling which position each agent starts with
     starting_positions = POSITIONS.copy()
     rng.shuffle(starting_positions)
     
@@ -249,10 +246,10 @@ SYSTEM_PROMPT = (
 
 
 def update_agent(client, current_state, received_states):
-    """Return (new_state, invalid, call_log) for one agent in one round."""
+    """one agent, one round. returns (new_state, invalid, call_log)"""
     incoming_chars = [message_chars(state) for state in received_states]
     if any(size > MAX_MESSAGE_CHARS for size in incoming_chars):
-        # Agents can only send states that passed the check below, so this is a bug.
+        # should never happen since agents only send records that passed the check below
         raise RuntimeError("An incoming message is larger than MAX_MESSAGE_CHARS.")
 
     user_prompt = build_user_prompt(received_states, current_state)
@@ -268,8 +265,8 @@ def update_agent(client, current_state, received_states):
         options=MODEL_OPTIONS,
     )
 
-    # Ollama reports the real number of prompt tokens. If it is ever larger than
-    # the estimate, the context check is not safe and the run must stop.
+    # ollama tells us the real number of prompt tokens, if it is bigger than
+    # our estimate the context check can't be trusted so we stop
     prompt_tokens = getattr(response, "prompt_eval_count", None)
     if prompt_tokens is not None and prompt_tokens > estimated_tokens:
         raise RuntimeError(
@@ -305,7 +302,7 @@ def update_agent(client, current_state, received_states):
         ):
             raise ValueError("Values must be strings or null.")
 
-        # Keep the position order fixed so message sizes are comparable.
+        # same position order every time so message sizes can be compared
         updated = {position: updated[position] for position in POSITIONS}
         call_log["output_message_chars"] = message_chars(updated)
         if call_log["output_message_chars"] > MAX_MESSAGE_CHARS:
@@ -314,8 +311,8 @@ def update_agent(client, current_state, received_states):
         return updated, False, call_log
 
     except (json.JSONDecodeError, TypeError, ValueError) as error:
-        # Keep the previous state if the response structure is invalid.
-        # Do not fix incorrect words using the answer.
+        # invalid answer, the agent keeps its old record
+        # (wrong words are never fixed using the answer)
         call_log["invalid_reason"] = str(error)
         return current_state.copy(), True, call_log
 
@@ -342,7 +339,7 @@ def show_results(round_number, states, answer):
     print(f"Agents with the complete correct message: {scores['complete_agents']}/8")
 
 def describe_model(client):
-    """Model name plus the exact Ollama digest, so a re-pulled tag can be detected."""
+    """model name and digest, so we can tell if the model was re-downloaded"""
     backend = getattr(client, "backend", "ollama")
     info = {"name": MODEL if backend == "ollama" else backend, "backend": backend,
             "digest": None, "details": None}
@@ -357,7 +354,7 @@ def describe_model(client):
     return info
 
 def run_command(*args):
-    """Output of a system command, or None if it is unavailable."""
+    """output of a terminal command, None if it doesn't work"""
     try:
         return subprocess.run(
             list(args), capture_output=True, text=True, check=True, timeout=5,
@@ -367,7 +364,7 @@ def run_command(*args):
 
 
 def describe_hardware():
-    """The machine running the simulation (Ollama runs on the same machine via localhost)."""
+    """the computer running the simulation (ollama runs on the same one)"""
     system = platform.system()
     cpu = memory_bytes = None
     if system == "Darwin":
@@ -397,17 +394,17 @@ def describe_hardware():
 
 
 def describe_ollama_server(client):
-    """Ollama server version, or None for offline test clients or if it cannot be read."""
+    """ollama server version, None for test runs or if we can't get it"""
     if getattr(client, "backend", "ollama") != "ollama":
         return None
     try:
         return client._client.get("/api/version").json()["version"]
-    except Exception:  # version is informative only and must not stop a run
+    except Exception:  # just extra info, not worth stopping the run for
         return None
 
 
 def describe_model_placement(client):
-    """How much of the loaded model sits in GPU memory (read after the run, while loaded)."""
+    """how much of the model was on the gpu (checked after the run while it is still loaded)"""
     if getattr(client, "backend", "ollama") != "ollama":
         return None
     try:
@@ -419,13 +416,13 @@ def describe_model_placement(client):
                     "size_vram_bytes": size_vram,
                     "gpu_fraction": round(size_vram / size, 3) if size else None,
                 }
-    except Exception:  # placement is informative only and must not stop a run
+    except Exception:  # just extra info, not worth stopping the run for
         return None
     return None
 
 
 def describe_environment():
-    """Code version and package versions; missing information is stored as None."""
+    """git commit and package versions, None if something is missing"""
     def git(*args):
         try:
             return subprocess.run(
@@ -456,15 +453,14 @@ def run_simulation(
     save_dir=DEFAULT_SAVE_DIR,
     network_name=None,
 ):
-    """Run a fresh three-round LLM simulation and return a result dictionary.
+    """runs one fresh simulation (3 rounds) and returns the results as a dict
 
-    Supply an edge list directly; no file is required by the evolution code.
-    client is optional, for reusing an Ollama client or offline testing
-    (deterministic_client.DeterministicClient gives perfect forwarding).
-    network_name is only a label for the result file. save_dir=None saves nothing.
-    Connection errors abort the run rather than becoming fitness scores.
+    connections can be passed directly, so evolution doesn't need any files.
+    client is optional: reuse an ollama client, or use DeterministicClient to test
+    without the llm. network_name is just for the file name, save_dir=None saves nothing.
+    connection errors stop the run instead of turning into a fitness score.
     """
-    # All checks happen before the first model call.
+    # doing all checks before the first model call
     neighbors = build_neighbors(connections)
     budget = check_context_budget(neighbors)
     answer, states = create_task(task_seed)
@@ -551,7 +547,7 @@ def run_simulation(
 
     result = {
         **measure(states, answer),
-        # "llm" = real Ollama calls; anything else is an offline test that never called a model.
+        # "llm" means ollama actually answered, "offline-test" means no model was used
         "run_type": "llm" if real_llm else "offline-test",
         "llm_calls": model_calls if real_llm else 0,
         "task_seed": task_seed,
@@ -611,7 +607,7 @@ def run_simulation(
         output_path = folder / filename
         result["saved_at_utc"] = timestamp.isoformat()
         result["saved_to"] = str(output_path)
-        # Exclusive creation prevents overwriting an existing result.
+        # "x" so we never overwrite an old result
         with output_path.open("x", encoding="utf-8") as handle:
             json.dump(result, handle, indent=2, ensure_ascii=False)
         if verbose:

@@ -1,12 +1,10 @@
-"""Offline stand-in for the Ollama client: merges records with plain Python.
+"""fake ollama client that merges the records in plain python instead of using the llm
 
-It follows the same rule the system prompt gives the model, so any network
-can be checked without the LLM:
+follows the same rules as the system prompt, so we can test any network without ollama:
+- from deterministic_client import DeterministicClient
+- run_simulation(connections, task_seed=1, client=DeterministicClient())
 
-    from deterministic_client import DeterministicClient
-    run_simulation(connections, task_seed=1, client=DeterministicClient())
-
-The result should match expected_forwarding_accuracy(...) exactly.
+the result should be exactly the same as expected_forwarding_accuracy(...)
 """
 import json
 from types import SimpleNamespace
@@ -22,7 +20,7 @@ class DeterministicClient:
         merged = {}
         for position in POSITIONS:
             words = {record[position] for record in records if record[position] is not None}
-            # One word -> keep it. No word or conflicting words -> null.
+            # one word: keep it, no word or two different words: null
             merged[position] = words.pop() if len(words) == 1 else None
         return SimpleNamespace(
             message=SimpleNamespace(content=json.dumps(merged)),
