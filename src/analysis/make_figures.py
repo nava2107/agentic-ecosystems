@@ -133,7 +133,7 @@ def draw_networks(networks, titles, name):
     fig, axes = plt.subplots(1, len(networks), figsize=(2.6 * len(networks), 2.9))
     for ax, network, title in zip(axes, networks, titles):
         graph = nx.Graph(network)
-        positions = nx.kamada_kawai_layout(graph)
+        positions = nx.spring_layout(graph, seed=1, iterations=500)  # fixed seed, same picture every time
         top = max(dict(graph.degree()).values())
         colours = [RUN_COLOURS[0] if graph.degree(n) == top and top >= 4 else LIGHT
                    for n in sorted(graph.nodes())]
