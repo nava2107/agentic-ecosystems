@@ -1,6 +1,5 @@
 # agentic-ecosystems
-This project investigates whether evolving communication links between eight LLM agents (run locally with [Ollama](https://ollama.com)) improves information sharing compared with a fixed ring network. Each agent starts with one word of an eight-word message and exchanges information with its neighbours over three rounds. A genetic algorithm evolves the network while keeping the communication budget fixed at eight undirected links.
-We also use a deterministic Python client to compare the LLM results with perfect information sharing.
+This project investigates whether evolving communication links between eight LLM agents (run locally with [Ollama](https://ollama.com)) improves information sharing compared with a fixed ring network. Each agent starts with one word of an eight-word message and exchanges information with its neighbours over three rounds. A genetic algorithm evolves the network while keeping the communication budget fixed at eight undirected links. We also use a deterministic Python client to compare the LLM results with perfect information sharing.
 
 ## Setup
 Requires Python 3.13.
@@ -80,7 +79,7 @@ agentic-ecosystems/
     │   ├── two_agents.py
     │   ├── three_agents.py
     │   └── check_model.py
-    └── logs/ # .txt logs of the pilot ring runs
+    └── logs/ # logs of the pilot ring runs and early test runs
 ```
 
 ## Results
