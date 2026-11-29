@@ -128,3 +128,4 @@ Instead of: `[null, "river", null, ...]`, trying something like:
 
 
 **PILOT RESULT RUN 2**
+the later pilot runs (labelled positions, new prompt, random words, switch to llama3.1:8b) are summarised in `README.md` in this folder, with the log files in `logs/`.
