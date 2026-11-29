@@ -24,7 +24,6 @@ from uuid import uuid4
 import random
 from time import perf_counter
 
-# MODEL = "qwen2.5:7b"
 MODEL = "llama3.1:8b"
 N_AGENTS = 8
 N_ROUNDS = 3
@@ -51,33 +50,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SAVE_DIR = PROJECT_ROOT / "results" / "runs"
 
 POSITIONS = [f"position_{i}" for i in range(1, 9)]
-
-# OLD SETUP: fixed words and starting assignments
-# answer = dict(zip(POSITIONS, [
-#     "maple", "river", "cobalt", "lantern",
-#     "meadow", "silver", "pebble", "sunrise",
-# ]))
-
-# # Each agent initially knows one word at its correct position.
-# states = {}
-
-# for agent in range(N_AGENTS):
-#     record = {position: None for position in POSITIONS}
-#     own_position = POSITIONS[agent]
-#     record[own_position] = answer[own_position]
-#     states[agent] = record
-
-
-# word_pool = [
-#     "maple", "river", "cobalt", "lantern",
-#     "meadow", "silver", "pebble", "sunrise",
-#     "apple", "bridge", "candle", "desert",
-#     "eagle", "forest", "garden", "harbor",
-#     "island", "jacket", "kitten", "lemon",
-#     "marble", "needle", "ocean", "pencil",
-#     "rabbit", "saddle", "temple", "valley",
-#     "window", "yellow", "basket", "cloud",
-# ]
 
 word_pool = [
     "sun", "moon", "star", "sky", "rain",
@@ -204,19 +176,19 @@ def create_task(task_seed):
     # picking eight different words for this run
     selected_words = rng.sample(word_pool, N_AGENTS)
     answer = dict(zip(POSITIONS, selected_words))
-    
+
     # shuffling which position each agent starts with
     starting_positions = POSITIONS.copy()
     rng.shuffle(starting_positions)
-    
+
     states = {}
-    
+
     for agent in range(N_AGENTS):
         record = {position: None for position in POSITIONS}
         own_position = starting_positions[agent]
         record[own_position] = answer[own_position]
         states[agent] = record
-    
+
     return answer, states
 
 output_schema = {

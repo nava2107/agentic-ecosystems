@@ -51,6 +51,7 @@ python -m pytest tests -q
 agentic-ecosystems/
 ├── README.md
 ├── requirements.txt
+├── SOURCES.md # methods and references behind the code
 ├── .gitignore
 ├── networks/
 │   ├── ring.json # baseline ring (8 links)
@@ -87,3 +88,7 @@ agentic-ecosystems/
 Full results are available in [`results/figures/tables.md`](results/figures/tables.md)
 
 On ten unseen test cases, the ring achieved a mean accuracy of 0.873, while the three evolved networks achieved 0.991, 0.963 and 0.989. The improvement came mainly from shorter communication paths rather than differences in the agents' merging ability.
+
+## Sources
+
+The methods and papers the code builds on are listed in [`SOURCES.md`](SOURCES.md).
