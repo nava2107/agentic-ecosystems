@@ -1,0 +1,81 @@
+Seed: 1
+Network: networks/ring.json
+Neighbours: {"0": [7, 1], "1": [0, 2], "2": [1, 3], "3": [2, 4], "4": [3, 5], "5": [4, 6], "6": [5, 7], "7": [6, 0]}
+Model: llama3.1:8b
+
+ROUND 0
+Agent 0: ? | ? | star | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 1: ? | ? | ? | ? | ? | ? | sand | ?  (1/8 correct)
+Agent 2: ? | ? | ? | ? | sky | ? | ? | ?  (1/8 correct)
+Agent 3: rain | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 4: ? | lake | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 5: ? | ? | ? | leaf | ? | ? | ? | ?  (1/8 correct)
+Agent 6: ? | ? | ? | ? | ? | cloud | ? | ?  (1/8 correct)
+Agent 7: ? | ? | ? | ? | ? | ? | ? | fire  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
+Round 1: updating agent 3...
+Round 1: updating agent 4...
+Round 1: updating agent 5...
+Round 1: updating agent 6...
+Round 1: updating agent 7...
+
+ROUND 1
+Agent 0: ? | ? | star | ? | ? | ? | sand | fire  (3/8 correct)
+Agent 1: ? | ? | star | ? | sky | ? | sand | ?  (3/8 correct)
+Agent 2: rain | ? | ? | ? | sky | ? | sand | ?  (3/8 correct)
+Agent 3: rain | lake | ? | ? | sky | ? | ? | ?  (3/8 correct)
+Agent 4: rain | lake | ? | leaf | ? | ? | ? | ?  (3/8 correct)
+Agent 5: ? | lake | ? | leaf | ? | cloud | ? | ?  (3/8 correct)
+Agent 6: ? | ? | ? | leaf | ? | cloud | ? | fire  (3/8 correct)
+Agent 7: ? | ? | star | ? | ? | cloud | ? | fire  (3/8 correct)
+Group slot accuracy: 37.5%
+Agents with the complete correct message: 0/8
+Round 2: updating agent 0...
+Round 2: updating agent 1...
+Round 2: updating agent 2...
+Round 2: updating agent 3...
+Round 2: updating agent 4...
+Round 2: updating agent 5...
+Round 2: updating agent 6...
+Round 2: updating agent 7...
+
+ROUND 2
+Agent 0: ? | ? | star | ? | sky | cloud | sand | fire  (5/8 correct)
+Agent 1: rain | ? | star | ? | sky | ? | sand | fire  (5/8 correct)
+Agent 2: rain | lake | star | ? | sky | ? | sand | ?  (5/8 correct)
+Agent 3: rain | lake | ? | leaf | sky | ? | sand | ?  (5/8 correct)
+Agent 4: rain | lake | ? | leaf | sky | cloud | ? | ?  (5/8 correct)
+Agent 5: rain | lake | ? | leaf | ? | cloud | ? | fire  (5/8 correct)
+Agent 6: ? | lake | star | leaf | ? | cloud | ? | fire  (5/8 correct)
+Agent 7: ? | ? | star | leaf | ? | cloud | sand | fire  (5/8 correct)
+Group slot accuracy: 62.5%
+Agents with the complete correct message: 0/8
+Round 3: updating agent 0...
+Round 3: updating agent 1...
+Round 3: updating agent 2...
+Round 3: updating agent 3...
+Round 3: updating agent 4...
+Round 3: updating agent 5...
+Round 3: updating agent 6...
+Round 3: updating agent 7...
+
+ROUND 3
+Agent 0: rain | ? | star | leaf | sky | cloud | sand | fire  (7/8 correct)
+Agent 1: rain | lake | star | ? | sky | cloud | sand | fire  (7/8 correct)
+Agent 2: rain | lake | star | leaf | sky | ? | sand | fire  (7/8 correct)
+Agent 3: rain | lake | star | leaf | sky | cloud | sand | ?  (7/8 correct)
+Agent 4: rain | lake | ? | leaf | sky | cloud | sand | fire  (7/8 correct)
+Agent 5: rain | lake | star | leaf | sky | cloud | ? | fire  (7/8 correct)
+Agent 6: rain | lake | star | leaf | ? | cloud | sand | fire  (7/8 correct)
+Agent 7: ? | lake | star | leaf | sky | cloud | sand | fire  (7/8 correct)
+Group slot accuracy: 87.5%
+Agents with the complete correct message: 0/8
+
+Invalid responses: 0
+Model calls: 24
+Message deliveries: 48
+Total time: 132.8 seconds

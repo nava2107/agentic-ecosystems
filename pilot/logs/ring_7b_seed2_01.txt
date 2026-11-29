@@ -1,0 +1,79 @@
+Seed: 2
+Model: qwen2.5:7b
+
+ROUND 0
+Agent 0: ? | ? | ? | ? | ? | silver | ? | ?  (1/8 correct)
+Agent 1: ? | ? | ? | desert | ? | ? | ? | ?  (1/8 correct)
+Agent 2: ? | ? | ? | ? | ? | ? | pencil | ?  (1/8 correct)
+Agent 3: lantern | ? | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 4: ? | cobalt | ? | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 5: ? | ? | ? | ? | ? | ? | ? | needle  (1/8 correct)
+Agent 6: ? | ? | basket | ? | ? | ? | ? | ?  (1/8 correct)
+Agent 7: ? | ? | ? | ? | temple | ? | ? | ?  (1/8 correct)
+Group slot accuracy: 12.5%
+Agents with the complete correct message: 0/8
+Round 1: updating agent 0...
+Round 1: updating agent 1...
+Round 1: updating agent 2...
+Round 1: updating agent 3...
+Round 1: updating agent 4...
+Round 1: updating agent 5...
+Round 1: updating agent 6...
+Round 1: updating agent 7...
+
+ROUND 1
+Agent 0: ? | ? | ? | desert | temple | silver | ? | ?  (3/8 correct)
+Agent 1: ? | ? | ? | desert | ? | silver | pencil | ?  (3/8 correct)
+Agent 2: lantern | ? | ? | desert | ? | ? | pencil | ?  (3/8 correct)
+Agent 3: lantern | cobalt | ? | ? | ? | ? | pencil | ?  (3/8 correct)
+Agent 4: ? | cobalt | ? | ? | ? | ? | ? | needle  (2/8 correct)
+Agent 5: ? | cobalt | basket | ? | ? | ? | ? | needle  (3/8 correct)
+Agent 6: ? | ? | basket | ? | temple | ? | ? | needle  (3/8 correct)
+Agent 7: ? | ? | basket | ? | temple | silver | ? | ?  (3/8 correct)
+Group slot accuracy: 35.9%
+Agents with the complete correct message: 0/8
+Round 2: updating agent 0...
+Round 2: updating agent 1...
+Round 2: updating agent 2...
+Round 2: updating agent 3...
+Round 2: updating agent 4...
+Round 2: updating agent 5...
+Round 2: updating agent 6...
+Round 2: updating agent 7...
+
+ROUND 2
+Agent 0: ? | ? | basket | desert | temple | silver | pencil | ?  (5/8 correct)
+Agent 1: lantern | ? | ? | desert | temple | silver | pencil | ?  (5/8 correct)
+Agent 2: lantern | cobalt | ? | desert | ? | silver | pencil | ?  (5/8 correct)
+Agent 3: lantern | cobalt | ? | desert | ? | ? | pencil | needle  (5/8 correct)
+Agent 4: lantern | cobalt | basket | ? | ? | ? | pencil | needle  (5/8 correct)
+Agent 5: ? | cobalt | basket | ? | temple | ? | ? | needle  (4/8 correct)
+Agent 6: ? | cobalt | basket | ? | temple | silver | ? | needle  (5/8 correct)
+Agent 7: ? | ? | basket | desert | temple | silver | ? | needle  (5/8 correct)
+Group slot accuracy: 60.9%
+Agents with the complete correct message: 0/8
+Round 3: updating agent 0...
+Round 3: updating agent 1...
+Round 3: updating agent 2...
+Round 3: updating agent 3...
+Round 3: updating agent 4...
+Round 3: updating agent 5...
+Round 3: updating agent 6...
+Round 3: updating agent 7...
+
+ROUND 3
+Agent 0: lantern | ? | basket | desert | temple | silver | pencil | ?  (6/8 correct)
+Agent 1: lantern | cobalt | basket | desert | temple | silver | pencil | ?  (7/8 correct)
+Agent 2: lantern | cobalt | ? | desert | ? | silver | pencil | ?  (5/8 correct)
+Agent 3: lantern | cobalt | basket | desert | ? | silver | pencil | needle  (7/8 correct)
+Agent 4: lantern | cobalt | basket | ? | ? | ? | pencil | needle  (5/8 correct)
+Agent 5: ? | cobalt | basket | ? | temple | silver | pencil | needle  (6/8 correct)
+Agent 6: ? | cobalt | basket | ? | temple | silver | ? | needle  (5/8 correct)
+Agent 7: ? | cobalt | basket | desert | temple | silver | pencil | needle  (7/8 correct)
+Group slot accuracy: 75.0%
+Agents with the complete correct message: 0/8
+
+Invalid responses: 0
+Model calls: 24
+Message deliveries: 48
+Total time: 111.8 seconds

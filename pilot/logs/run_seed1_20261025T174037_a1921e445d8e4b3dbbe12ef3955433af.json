@@ -1,0 +1,407 @@
+{
+  "accuracy": 0.875,
+  "complete_agents": 0,
+  "task_seed": 1,
+  "model": "llama3.1:8b",
+  "rounds": 3,
+  "connections": [
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "invalid_responses": 0,
+  "model_calls": 24,
+  "message_deliveries": 48,
+  "elapsed_seconds": 122.9125143326819,
+  "answer": {
+    "position_1": "rain",
+    "position_2": "lake",
+    "position_3": "star",
+    "position_4": "leaf",
+    "position_5": "sky",
+    "position_6": "cloud",
+    "position_7": "sand",
+    "position_8": "fire"
+  },
+  "history": [
+    {
+      "round": 0,
+      "states": {
+        "0": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": "star",
+          "position_4": null,
+          "position_5": null,
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "1": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": null,
+          "position_4": null,
+          "position_5": null,
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": null
+        },
+        "2": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": null,
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "3": {
+          "position_1": "rain",
+          "position_2": null,
+          "position_3": null,
+          "position_4": null,
+          "position_5": null,
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "4": {
+          "position_1": null,
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": null,
+          "position_5": null,
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "5": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "6": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": null,
+          "position_4": null,
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": null
+        },
+        "7": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": null,
+          "position_4": null,
+          "position_5": null,
+          "position_6": null,
+          "position_7": null,
+          "position_8": "fire"
+        }
+      },
+      "accuracy": 0.125,
+      "complete_agents": 0
+    },
+    {
+      "round": 1,
+      "states": {
+        "0": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": "star",
+          "position_4": null,
+          "position_5": null,
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "1": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": "star",
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": null
+        },
+        "2": {
+          "position_1": "rain",
+          "position_2": null,
+          "position_3": null,
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": null
+        },
+        "3": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "4": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": null,
+          "position_7": null,
+          "position_8": null
+        },
+        "5": {
+          "position_1": null,
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": null
+        },
+        "6": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": "fire"
+        },
+        "7": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": "star",
+          "position_4": null,
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": "fire"
+        }
+      },
+      "accuracy": 0.375,
+      "complete_agents": 0
+    },
+    {
+      "round": 2,
+      "states": {
+        "0": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": "star",
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "1": {
+          "position_1": "rain",
+          "position_2": null,
+          "position_3": "star",
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "2": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": null
+        },
+        "3": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": null
+        },
+        "4": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": null
+        },
+        "5": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": "fire"
+        },
+        "6": {
+          "position_1": null,
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": "fire"
+        },
+        "7": {
+          "position_1": null,
+          "position_2": null,
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        }
+      },
+      "accuracy": 0.625,
+      "complete_agents": 0
+    },
+    {
+      "round": 3,
+      "states": {
+        "0": {
+          "position_1": "rain",
+          "position_2": null,
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "1": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": null,
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "2": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": null,
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "3": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": null
+        },
+        "4": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": null,
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "5": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": null,
+          "position_8": "fire"
+        },
+        "6": {
+          "position_1": "rain",
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": null,
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        },
+        "7": {
+          "position_1": null,
+          "position_2": "lake",
+          "position_3": "star",
+          "position_4": "leaf",
+          "position_5": "sky",
+          "position_6": "cloud",
+          "position_7": "sand",
+          "position_8": "fire"
+        }
+      },
+      "accuracy": 0.875,
+      "complete_agents": 0
+    }
+  ],
+  "saved_at_utc": "2026-10-25T17:40:37.779710+00:00",
+  "saved_to": "results/runs/run_seed1_20261025T174037_a1921e445d8e4b3dbbe12ef3955433af.json"
+}
